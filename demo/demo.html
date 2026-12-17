@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Edgewise demo</title>
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <!-- Setup card -->
+  <section id="setup" class="setup">
+    <div class="card">
+      <div class="brand"><img src="../icons/icon128.png" alt=""> <div><h1>Edgewise demo mode</h1><p>Runs the whole demo by itself and records it to a video file.</p></div></div>
+
+      <label class="field">Websites to demo (one per line)
+        <textarea id="sites" rows="4">https://theschoolof.ai/
+https://stackoverflow.com/
+https://www.madebycartoonify.com/</textarea>
+      </label>
+
+      <label class="field">Style
+        <select id="style">
+          <option value="product">Product demo: short animated titles, no voice (add music later)</option>
+          <option value="narrated">Narrated: full subtitles + spoken voice</option>
+        </select>
+      </label>
+
+      <div class="row">
+        <label class="field">You are in <select id="home"></select></label>
+        <label class="field">Narrator voice <select id="voice"><option value="">System default</option></select></label>
+      </div>
+
+      <label class="check"><input type="checkbox" id="record" checked> <span>Record to a video file (Chrome will ask what to share: pick <b>this Chrome window</b>)</span></label>
+      <label class="check"><input type="checkbox" id="speak" checked> <span>Speak the narration out loud (captions always show)</span></label>
+      <label class="check"><input type="checkbox" id="geo" checked> <span>Locate servers without CDN headers (sends their IPs to ipinfo.io)</span></label>
+
+      <button id="start" class="start">▶ Start demo</button>
+      <p class="hint">Tip: maximise this window first. The demo opens each site in a new tab, then comes back here. Don't click anything until it finishes (about 2 minutes).</p>
+    </div>
+  </section>
+
+  <!-- The stage: a fixed 1280×720 canvas, scaled to fit the window -->
+  <div id="stage" class="stage" hidden>
+    <section class="scene" id="s-hook">
+      <p class="hook" id="hook1"></p>
+      <p class="hook accent" id="hook2"></p>
+    </section>
+
+    <section class="scene" id="s-title">
+      <div class="title-ring"><img src="../icons/icon128.png" alt=""></div>
+      <h1>Edgewise</h1>
+      <p class="tagline">One-click page diagnostics: why it's slow, and where it really comes from.</p>
+      <p class="byline">Chrome extension · for troubleshooters · no DevTools</p>
+    </section>
+
+    <section class="scene" id="s-report">
+      <div class="rep-left">
+        <div class="big-ring">
+          <svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="bigRingFg" cx="60" cy="60" r="52"/></svg>
+          <span id="bigScore">–</span>
+        </div>
+        <div class="rep-host" id="repHost"></div>
+        <div class="rep-title" id="repTitle"></div>
+        <div class="vgrid" id="repVitals"></div>
+      </div>
+      <div class="rep-right">
+        <h3>Page load timeline</h3>
+        <div class="tl" id="repTimeline"></div>
+        <div class="tl-legend" id="repLegend"></div>
+        <div class="sgrid" id="repStats"></div>
+        <h3>What Edgewise noticed</h3>
+        <ul class="ins" id="repInsights"></ul>
+      </div>
+    </section>
+
+    <section class="scene" id="s-map">
+      <div id="demoMap"></div>
+      <div class="map-card" id="mapCard"></div>
+    </section>
+
+    <section class="scene" id="s-compare">
+      <h2>Same laptop. Same internet. Different journeys.</h2>
+      <div class="cmp" id="cmp"></div>
+    </section>
+
+    <section class="scene" id="s-outro">
+      <div class="title-ring"><img src="../icons/icon128.png" alt=""></div>
+      <h1>Edgewise</h1>
+      <p class="tagline">Score · load timeline · request paths · edge map</p>
+      <p class="next">Find the why behind slow pages.</p>
+    </section>
+
+    <div class="caption" id="caption"></div>
+    <div class="punch" id="punch"></div>
+  </div>
+
+  <section id="done" class="setup" hidden>
+    <div class="card">
+      <h1>That's a wrap 🎬</h1>
+      <p id="doneMsg"></p>
+      <button id="again" class="start">Run again</button>
+    </div>
+  </section>
+
+  <script src="../vendor/leaflet/leaflet.js"></script>
+  <script src="../lib/score.js"></script>
+  <script src="../lib/cdn.js"></script>
+  <script src="../lib/pops.js"></script>
+  <script src="../lib/analyze.js"></script>
+  <script src="../lib/geo.js"></script>
+  <script src="demo.js"></script>
+</body>
+</html>

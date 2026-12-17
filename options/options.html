@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edgewise settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1>Edgewise settings</h1>
+    <p class="lead">Choose which model reads your page reports. Keys are saved only in this browser and sent only to the provider they belong to.</p>
+    <form id="form" autocomplete="off">
+      <fieldset>
+        <legend>Local model (Ollama)</legend>
+        <p>The model runs on this computer, so the report stays here.</p>
+        <label>Model <input id="model-ollama" spellcheck="false"></label>
+        <div class="row"><button type="button" data-test="ollama">Test</button><output id="test-ollama"></output></div>
+        <details id="ollamaHelp">
+          <summary>Ollama refuses requests from Chrome extensions until you allow this one</summary>
+          <p>Run these in Terminal, then press Test. The setting lasts until you restart your Mac.</p>
+          <pre id="ollamaCmd"></pre>
+          <p>If you use the Ollama app instead of Homebrew, quit and reopen the app in place of the second command.</p>
+        </details>
+      </fieldset>
+      <fieldset>
+        <legend>Gemini Flash</legend>
+        <p>Sends the report to Google when you click Diagnose.</p>
+        <label>API key <input id="key-gemini" type="password" spellcheck="false"></label>
+        <label>Model <input id="model-gemini" spellcheck="false"></label>
+        <div class="row"><button type="button" data-test="gemini">Test</button><output id="test-gemini"></output></div>
+      </fieldset>
+      <fieldset>
+        <legend>Claude Haiku</legend>
+        <p>Sends the report to Anthropic when you click Diagnose.</p>
+        <label>API key <input id="key-anthropic" type="password" spellcheck="false"></label>
+        <label>Model <input id="model-anthropic" spellcheck="false"></label>
+        <div class="row"><button type="button" data-test="anthropic">Test</button><output id="test-anthropic"></output></div>
+      </fieldset>
+      <div class="row"><button class="primary">Save</button><button type="button" id="forget">Forget my keys</button><output id="saved"></output></div>
+    </form>
+  </main>
+  <script src="../ai/providers.js"></script>
+  <script src="../ai/config.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

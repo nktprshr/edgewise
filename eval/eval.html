@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Edgewise: compare models</title>
+  <link rel="stylesheet" href="../options/options.css">
+  <link rel="stylesheet" href="eval.css">
+</head>
+<body>
+  <main>
+    <h1>Compare models</h1>
+    <p class="lead">Every model gets the same <span id="caseCount"></span> saved reports, the same prompt and the same schema. Each report has a known answer.</p>
+    <div class="row" id="models"></div>
+    <div class="row">
+      <label class="check"><input type="checkbox" id="enforce" checked> Ask each API to enforce the schema</label>
+      <button class="primary" id="run">Run comparison</button>
+      <output id="status" role="status"></output>
+    </div>
+    <div class="scroll"><table id="summary"></table></div>
+    <div class="row"><button id="copy" hidden>Copy table as Markdown</button><button id="download" hidden>Download all results</button><button id="clear" hidden>Clear results</button></div>
+    <h2>Report by report</h2>
+    <div class="scroll"><table id="grid"></table></div>
+    <details><summary>What the columns mean</summary>
+      <ul>
+        <li><b>Success:</b> the final reply was valid and named the expected cause.</li>
+        <li><b>Matches schema, first try:</b> the first reply was JSON that follows the schema.</li>
+        <li><b>All checks, first try:</b> the first reply also cited only real facts and gave only advice those facts support.</li>
+        <li><b>All checks, after retry:</b> the same, counting replies that were fixed by the one retry.</li>
+        <li><b>Latency:</b> median time to a finished answer, including any retry.</li>
+        <li><b>Cost:</b> API price for 1,000 diagnoses at list prices on 17 December 2026. Local models have no API cost.</li>
+      </ul>
+    </details>
+  </main>
+  <script src="../ai/schema.js"></script>
+  <script src="../ai/facts.js"></script>
+  <script src="../ai/providers.js"></script>
+  <script src="../ai/config.js"></script>
+  <script src="../ai/diagnose.js"></script>
+  <script src="eval.js"></script>
+</body>
+</html>

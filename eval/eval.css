@@ -1,0 +1,11 @@
+main { max-width: 1060px; }
+h2 { font-size: 17px; margin: 28px 0 8px; }
+.row { margin-bottom: 14px; }
+label.check { display: inline-flex; grid-template-columns: none; gap: 7px; margin: 0 8px 0 0; }
+label.check input { width: auto; }
+.scroll { overflow-x: auto; margin-bottom: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+td small { display: block; color: var(--muted); }
+.yes { color: var(--good); } .no { color: var(--bad); }

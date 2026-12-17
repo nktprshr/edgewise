@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Edgewise</title>
+  <link rel="stylesheet" href="../vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="ring" id="ring">
+      <svg viewBox="0 0 44 44"><circle class="ring-bg" cx="22" cy="22" r="19"/><circle class="ring-fg" id="ringFg" cx="22" cy="22" r="19"/></svg>
+      <span id="scoreText">–</span>
+    </div>
+    <div class="page">
+      <div class="host" id="host">Edgewise</div>
+      <div class="title" id="pageTitle">Measuring…</div>
+    </div>
+    <button class="icon-btn" id="refresh" title="Re-measure">↻</button>
+  </header>
+
+  <section class="vitals" id="vitals"></section>
+
+  <nav class="tabs">
+    <button data-tab="overview" class="active">Overview</button>
+    <button data-tab="diagnose">Diagnose</button>
+    <button data-tab="requests">Requests <span id="reqCount" class="count"></span></button>
+    <button data-tab="paths">Paths</button>
+    <button data-tab="map">Edge map</button>
+  </nav>
+
+  <main>
+    <section id="tab-overview" class="tab active">
+      <h3>Page load timeline</h3>
+      <div class="timeline" id="timeline"></div>
+      <div class="legend" id="timelineLegend"></div>
+      <div class="stats" id="stats"></div>
+      <h3>What Edgewise noticed</h3>
+      <ul class="insights" id="insights"></ul>
+    </section>
+
+    <section id="tab-diagnose" class="tab">
+      <div class="dx-bar">
+        <select id="dxModel" aria-label="Model"></select>
+        <button id="dxRun" class="dx-run">Diagnose this page</button>
+        <button id="dxSettings" class="dx-link">Settings</button>
+      </div>
+      <p class="dx-note" id="dxHint"></p>
+      <div id="dxStatus" class="dx-status" role="status"></div>
+      <div id="dxResult"></div>
+      <ul id="dxLog" class="dx-log"></ul>
+      <p class="dx-note" id="dxStats"></p>
+      <details id="dxDetails" hidden>
+        <summary>Raw reply and report</summary>
+        <h3>JSON from the model</h3><pre id="dxRaw"></pre>
+        <h3>Facts sent to the model</h3><pre id="dxFacts"></pre>
+        <button id="dxSave">Save report as a test case</button>
+      </details>
+      <div class="dx-foot">
+        <span>Each reply is checked before you see it.</span>
+        <button id="dxEval" class="dx-link">Compare models</button>
+      </div>
+    </section>
+
+    <section id="tab-requests" class="tab">
+      <div class="filters" id="filters">
+        <button data-f="slowest" class="active">Slowest</button>
+        <button data-f="heaviest">Heaviest</button>
+        <button data-f="third">Third-party</button>
+        <button data-f="all">In order</button>
+      </div>
+      <div class="req-list" id="reqList"></div>
+    </section>
+
+    <section id="tab-paths" class="tab">
+      <p class="paths-intro" id="pathsIntro"></p>
+      <div id="paths"></div>
+    </section>
+
+    <section id="tab-map" class="tab">
+      <div id="map"></div>
+      <div class="map-note" id="mapNote" hidden></div>
+      <div class="map-controls">
+        <label>You are in
+          <select id="homeSelect"><option value="">Guess from nearest edge</option></select>
+        </label>
+        <label class="toggle" title="Sends server IP addresses to ipinfo.io to find where non-CDN servers are">
+          <input type="checkbox" id="geoToggle"> Locate other servers (ipinfo.io)
+        </label>
+      </div>
+      <ul class="edges" id="edges"></ul>
+    </section>
+  </main>
+
+  <footer>
+    <span id="footNote"></span>
+    <span class="foot-btns"><button id="demoMode" title="Run an automatic, recorded demo">▶ Demo mode</button> <button id="exportHar">Export HAR</button></span>
+  </footer>
+
+  <script src="../vendor/leaflet/leaflet.js"></script>
+  <script src="../lib/score.js"></script>
+  <script src="../lib/cdn.js"></script>
+  <script src="../lib/pops.js"></script>
+  <script src="../lib/analyze.js"></script>
+  <script src="../lib/geo.js"></script>
+  <script src="../ai/schema.js"></script>
+  <script src="../ai/facts.js"></script>
+  <script src="../ai/providers.js"></script>
+  <script src="../ai/config.js"></script>
+  <script src="../ai/diagnose.js"></script>
+  <script src="popup.js"></script>
+  <script src="diagnose.js"></script>
+  <script src="init.js"></script>
+</body>
+</html>
