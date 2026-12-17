@@ -3,7 +3,7 @@
   "provider": "ollama",
   "model": "qwen3.5:4b-q4_K_M",
   "enforceSchema": true,
-  "date": "2026-12-17T04:59:33.299Z",
+  "date": "2026-12-17T10:39:32.171Z",
   "results": [
    {
     "id": "fast-cdn-site",
@@ -13,8 +13,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 6123,
-    "firstTextMs": 36,
+    "ms": 6088,
+    "firstTextMs": 37,
     "usage": {
      "input": 1328,
      "output": 275
@@ -36,8 +36,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 6881,
-    "firstTextMs": 874,
+    "ms": 6863,
+    "firstTextMs": 880,
     "usage": {
      "input": 1329,
      "output": 272
@@ -59,18 +59,18 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 6806,
-    "firstTextMs": 868,
+    "ms": 6957,
+    "firstTextMs": 890,
     "usage": {
      "input": 1330,
-     "output": 268
+     "output": 275
     },
     "cost": 0,
     "attempts": [
      {
       "stage": null,
       "errors": [],
-      "reply": "{\n  \"verdict\": \"server\",\n  \"confidence\": \"high\",\n  \"summary\": \"The server took nearly 3 seconds to respond because it missed the CDN cache despite being close enough for a fast connection.\",\n  \"evidence\": [\n    \"timeline.server_wait_ms\",\n    \"server.cdn_cache\",\n    \"visitor.other_sites_median_first_byte_ms\",\n    \"visitor.network_rtt_ms\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because the server failed to serve a cached copy. Your connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The site's caching system needs fixing; your network is working correctly.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Enable or reconfigure CDN caching for this page to serve static assets from edge locations.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"server.cdn_cache\",\n        \"timeline.server_wait_ms\",\n        \"page.first_byte_ms\"\n      ]\n    }\n  ]\n}"
+      "reply": "{\n  \"verdict\": \"server\",\n  \"confidence\": \"high\",\n  \"summary\": \"The server took over 2.7 seconds to respond because it missed the CDN cache despite being on Cloudflare, while your connection and other sites were fast.\",\n  \"evidence\": [\n    \"timeline.server_wait_ms\",\n    \"server.cdn_cache\",\n    \"visitor.other_sites_median_first_byte_ms\",\n    \"visitor.network_rtt_ms\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because the server failed to serve a cached copy. Your internet connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The site's server needs to fix its caching; nothing you can do will make it faster now.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Enable or reconfigure CDN caching for this page to serve static assets from edge locations.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"server.cdn_cache\",\n        \"timeline.server_wait_ms\"\n      ]\n    }\n  ]\n}"
      }
     ]
    },
@@ -82,8 +82,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 6636,
-    "firstTextMs": 866,
+    "ms": 6607,
+    "firstTextMs": 845,
     "usage": {
      "input": 1318,
      "output": 262
@@ -105,8 +105,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 6974,
-    "firstTextMs": 886,
+    "ms": 7157,
+    "firstTextMs": 1082,
     "usage": {
      "input": 1341,
      "output": 275
@@ -128,8 +128,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 6738,
-    "firstTextMs": 876,
+    "ms": 6677,
+    "firstTextMs": 863,
     "usage": {
      "input": 1339,
      "output": 264
@@ -151,8 +151,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 7218,
-    "firstTextMs": 874,
+    "ms": 7132,
+    "firstTextMs": 845,
     "usage": {
      "input": 1330,
      "output": 284
@@ -174,11 +174,11 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": false,
-    "ms": 15067,
-    "firstTextMs": 871,
+    "ms": 14894,
+    "firstTextMs": 851,
     "usage": {
-     "input": 3205,
-     "output": 602
+     "input": 3203,
+     "output": 598
     },
     "cost": 0,
     "attempts": [
@@ -193,12 +193,12 @@
        "$.for_owner[0].evidence[1]: \"requests.largest_file_kb=2900\" is not a fact id in the report",
        "$.for_owner[0].evidence[2]: \"requests.render_blocking=14\" is not a fact id in the report"
       ],
-      "reply": "{\n  \"verdict\": \"page\",\n  \"confidence\": \"high\",\n  \"summary\": \"The page takes over 4 seconds to build because the server sends data quickly, but the browser spends most of that time parsing and executing a large JavaScript bundle.\",\n  \"evidence\": [\n    \"timeline.page_build_ms=4700\",\n    \"page.first_byte_ms=190\",\n    \"requests.largest_file_kb=2900\",\n    \"requests.render_blocking=14\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because the website itself loads a very large JavaScript file that takes time to process. Your connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The slowness is caused by the site's heavy code, not your network or device.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Split the large app.bundle.js file into smaller chunks and use code splitting to reduce render-blocking JavaScript.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"timeline.page_build_ms=4700\",\n        \"requests.largest_file_kb=2900\",\n        \"requests.render_blocking=14\"\n      ]\n    }\n  ]\n}"
+      "reply": "{\n  \"verdict\": \"page\",\n  \"confidence\": \"high\",\n  \"summary\": \"The page takes over 4 seconds to build because the server sends data quickly, but the browser spends most of that time parsing and executing a large JavaScript bundle.\",\n  \"evidence\": [\n    \"timeline.page_build_ms=4700\",\n    \"page.first_byte_ms=190\",\n    \"requests.largest_file_kb=2900\",\n    \"requests.render_blocking=14\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because it contains too much JavaScript code that your browser must process. Your connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The slowness is caused by the website's large file size, not your network or device.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Split the large app.bundle.js file into smaller chunks and use code splitting to reduce render-blocking JavaScript.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"timeline.page_build_ms=4700\",\n        \"requests.largest_file_kb=2900\",\n        \"requests.render_blocking=14\"\n      ]\n    }\n  ]\n}"
      },
      {
       "stage": null,
       "errors": [],
-      "reply": "{\n  \"verdict\": \"page\",\n  \"confidence\": \"high\",\n  \"summary\": \"The page takes over 4 seconds to build because the server sends data quickly, but the browser spends most of that time parsing and executing a large JavaScript bundle.\",\n  \"evidence\": [\n    \"timeline.page_build_ms\",\n    \"page.first_byte_ms\",\n    \"requests.largest_file_kb\",\n    \"requests.render_blocking\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because the website itself loads a very large JavaScript file that takes time to process. Your connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The slowness is caused by the site's heavy code, not your network or device.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Split the large app.bundle.js file into smaller chunks and use code splitting to reduce render-blocking JavaScript.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"timeline.page_build_ms\",\n        \"requests.largest_file_kb\",\n        \"requests.render_blocking\"\n      ]\n    }\n  ]\n}"
+      "reply": "{\n  \"verdict\": \"page\",\n  \"confidence\": \"high\",\n  \"summary\": \"The page takes over 4 seconds to build because the server sends data quickly, but the browser spends most of that time parsing and executing a large JavaScript bundle.\",\n  \"evidence\": [\n    \"timeline.page_build_ms\",\n    \"page.first_byte_ms\",\n    \"requests.largest_file_kb\",\n    \"requests.render_blocking\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because it contains too much JavaScript code that your browser must process. Your connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The slowness is caused by the website's large file size, not your network or device.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Split the large app.bundle.js file into smaller chunks and use code splitting to reduce render-blocking JavaScript.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"timeline.page_build_ms\",\n        \"requests.largest_file_kb\",\n        \"requests.render_blocking\"\n      ]\n    }\n  ]\n}"
      }
     ]
    },
@@ -209,19 +209,27 @@
     "success": true,
     "finalValid": true,
     "schemaFirst": true,
-    "validFirst": true,
-    "ms": 7261,
-    "firstTextMs": 875,
+    "validFirst": false,
+    "ms": 9917,
+    "firstTextMs": 855,
     "usage": {
-     "input": 1334,
-     "output": 286
+     "input": 2955,
+     "output": 392
     },
     "cost": 0,
     "attempts": [
      {
+      "stage": "evidence",
+      "errors": [
+       "$.for_you.actions[0].action: \"close_tabs\" needs low free memory or a busy CPU in the report",
+       "$.for_you.actions[1].action: \"switch_network\" needs a slow connection in the report"
+      ],
+      "reply": "{\"verdict\":\"third_party\",\"confidence\":\"high\",\"summary\":\"The page is slow because 81% of its data comes from external scripts and ads, which are not cached by the CDN.\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"server.cdn_cache\",\"page.first_byte_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"Most of your wait time is caused by third-party scripts like ads or widgets. Your connection and computer are fine.\",\"actions\":[{\"action\":\"close_tabs\",\"why\":\"Closing other tabs frees memory, though it won't fix the external scripts themselves.\"},{\"action\":\"switch_network\",\"why\":\"Your network is fast enough; switching won't help much here.\"},{\"action\":\"retry_later\",\"why\":\"The site owner needs to reduce third-party load for a permanent fix.\"}]},\"for_owner\":[{\"fix\":\"Reduce or remove heavy third-party scripts and ads that make up 81% of the page's data.\",\"impact\":\"high\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"page.first_byte_ms\"]}]}"
+     },
+     {
       "stage": null,
       "errors": [],
-      "reply": "{\n  \"verdict\": \"third_party\",\n  \"confidence\": \"high\",\n  \"summary\": \"The page is slow because 81% of its data comes from external scripts and ads, which are not cached by the CDN.\",\n  \"evidence\": [\n    \"third_party.share_of_bytes_pct\",\n    \"server.cdn_cache\",\n    \"page.first_byte_ms\",\n    \"page.main_content_ms\"\n  ],\n  \"for_you\": {\n    \"can_fix\": false,\n    \"message\": \"This page is slow because it loads a lot of external content that your browser has to fetch separately. Your connection and computer are fine.\",\n    \"actions\": [\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"The site's heavy use of third-party scripts is the bottleneck, not your network or device.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Reduce the size and number of third-party scripts, ads, and widgets to lower the total bytes transferred.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"third_party.share_of_bytes_pct\",\n        \"requests.total_kb\",\n        \"page.main_content_ms\"\n      ]\n    }\n  ]\n}"
+      "reply": "{\"verdict\":\"third_party\",\"confidence\":\"high\",\"summary\":\"The page is slow because 81% of its data comes from external scripts and ads, which are not cached by the CDN.\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"server.cdn_cache\",\"page.first_byte_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"Most of your wait time is caused by third-party scripts like ads or widgets. Your connection and computer are fine, so this is not something you can fix right now.\",\"actions\":[{\"action\":\"retry_later\",\"why\":\"The site owner needs to reduce third-party load for a permanent fix.\"}]},\"for_owner\":[{\"fix\":\"Reduce or remove heavy third-party scripts and ads that make up 81% of the page's data.\",\"impact\":\"high\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"page.first_byte_ms\"]}]}"
      }
     ]
    },
@@ -233,8 +241,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 8538,
-    "firstTextMs": 996,
+    "ms": 8462,
+    "firstTextMs": 921,
     "usage": {
      "input": 1371,
      "output": 337
@@ -256,8 +264,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": true,
-    "ms": 8798,
-    "firstTextMs": 870,
+    "ms": 8771,
+    "firstTextMs": 839,
     "usage": {
      "input": 1352,
      "output": 354
@@ -279,8 +287,8 @@
     "finalValid": true,
     "schemaFirst": true,
     "validFirst": false,
-    "ms": 15955,
-    "firstTextMs": 858,
+    "ms": 14900,
+    "firstTextMs": 844,
     "usage": {
      "input": 3060,
      "output": 612
@@ -299,6 +307,581 @@
       "stage": null,
       "errors": [],
       "reply": "{\n  \"verdict\": \"your_computer\",\n  \"confidence\": \"high\",\n  \"summary\": \"The page took over 4 seconds to build because the visitor's computer is extremely busy, not the server or network.\",\n  \"evidence\": [\n    \"visitor.cpu_busy_pct\",\n    \"visitor.free_memory_pct\",\n    \"timeline.page_build_ms\",\n    \"page.first_paint_ms\"\n  ],\n  \"for_you\": {\n    \"can_fix\": true,\n    \"message\": \"Your browser is overloaded with too many tabs and processes, causing the page to freeze while it tries to render.\",\n    \"actions\": [\n      {\n        \"action\": \"close_tabs\",\n        \"why\": \"You have 71 open tabs and your CPU is at 96%, which blocks rendering.\"\n      },\n      {\n        \"action\": \"retry_later\",\n        \"why\": \"Close some tabs first, then try again when your computer has more breathing room.\"\n      }\n    ]\n  },\n  \"for_owner\": [\n    {\n      \"fix\": \"Reduce render-blocking resources and optimize JavaScript execution to prevent the browser from hanging.\",\n      \"impact\": \"high\",\n      \"evidence\": [\n        \"timeline.page_build_ms\",\n        \"page.first_paint_ms\",\n        \"requests.render_blocking\"\n      ]\n    }\n  ]\n}"
+     }
+    ]
+   }
+  ]
+ },
+ "gemini-3.8-flash": {
+  "provider": "gemini",
+  "model": "gemini-3.8-flash",
+  "enforceSchema": true,
+  "date": "2026-12-17T10:41:16.640Z",
+  "results": [
+   {
+    "id": "fast-cdn-site",
+    "expected": "healthy",
+    "verdict": "healthy",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2775,
+    "firstTextMs": 2275,
+    "usage": {
+     "input": 1424,
+     "output": 113
+    },
+    "cost": 0.00149175,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"healthy\",\"confidence\":\"high\",\"summary\":\"The page loaded quickly and normally. There are no significant performance problems detected.\",\"evidence\":[\"page.first_byte_ms\",\"page.main_content_ms\",\"page.fully_loaded_ms\",\"page.score\"],\"for_you\":{\"can_fix\":false,\"message\":\"The website loaded quickly and your device and network connection are working well.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"The page is performing well and does not require troubleshooting.\"}]},\"for_owner\":[]}"
+     }
+    ]
+   },
+   {
+    "id": "healthy-but-noisy",
+    "expected": "healthy",
+    "verdict": "healthy",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2667,
+    "firstTextMs": 2055,
+    "usage": {
+     "input": 1425,
+     "output": 108
+    },
+    "cost": 0.00147375,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"healthy\",\"confidence\":\"high\",\"summary\":\"The page loaded quickly and meets good performance standards across the board.\",\"evidence\":[\"page.score\",\"page.first_byte_ms\",\"page.main_content_ms\",\"server.cdn_cache\"],\"for_you\":{\"can_fix\":false,\"message\":\"The site loaded quickly and your device and network connection are working well.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"The page is performing well and requires no troubleshooting.\"}]},\"for_owner\":[]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-backend-cache-miss",
+    "expected": "server",
+    "verdict": "server",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2410,
+    "firstTextMs": 1438,
+    "usage": {
+     "input": 1427,
+     "output": 172
+    },
+    "cost": 0.00171525,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"server\",\"confidence\":\"high\",\"summary\":\"The website took nearly three seconds to start responding. The delay came entirely from the site's server preparing the page.\",\"evidence\":[\"timeline.server_wait_ms\",\"page.first_byte_ms\",\"server.cdn_cache\"],\"for_you\":{\"can_fix\":false,\"message\":\"This delay is caused by the website's server, not your internet connection or computer.\",\"actions\":[{\"action\":\"retry_later\",\"why\":\"The server may be temporarily overloaded or generating dynamic content slowly.\"}]},\"for_owner\":[{\"fix\":\"Optimize backend application response times or configure edge caching on Cloudflare to avoid cache misses on primary documents.\",\"impact\":\"high\",\"evidence\":[\"timeline.server_wait_ms\",\"server.cdn_cache\",\"page.first_byte_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-backend-many-tabs",
+    "expected": "server",
+    "verdict": "server",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3524,
+    "firstTextMs": 2233,
+    "usage": {
+     "input": 1414,
+     "output": 207
+    },
+    "cost": 0.00183675,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"server\",\"confidence\":\"high\",\"summary\":\"The website's server took over 3 seconds to respond, even though it is physically very close and your internet connection is working normally.\",\"evidence\":[\"timeline.server_wait_ms\",\"page.first_byte_ms\",\"server.distance_km\",\"visitor.other_sites_median_first_byte_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This delay is entirely caused by the website's server, not your device or network. There is nothing you need to adjust on your end.\",\"actions\":[{\"action\":\"retry_later\",\"why\":\"The website is slow to generate content on its end, so waiting or checking back later is all you can do.\"}]},\"for_owner\":[{\"fix\":\"Investigate backend processing bottlenecks, slow database queries, or missing server-side caching causing the high TTFB.\",\"impact\":\"high\",\"evidence\":[\"timeline.server_wait_ms\",\"page.first_byte_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "far-away-no-cdn",
+    "expected": "distance",
+    "verdict": "distance",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3377,
+    "firstTextMs": 3375,
+    "usage": {
+     "input": 1440,
+     "output": 188
+    },
+    "cost": 0.001785,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"distance\",\"confidence\":\"high\",\"summary\":\"The website took a while to respond because the server is located very far away from you, with no nearby server copy available.\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"timeline.tcp_ms\",\"timeline.tls_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This delay is not caused by your computer or internet connection; the website's server is just physically very far away from you.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"The delay is due to the physical distance between you and the server, which you cannot change.\"}]},\"for_owner\":[{\"fix\":\"Deploy a CDN or edge reverse proxy to terminate TCP/TLS closer to visitors and cache assets.\",\"impact\":\"high\",\"evidence\":[\"server.cdn\",\"server.distance_km\",\"whatif.half_the_latency_saves_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "far-away-helsinki",
+    "expected": "distance",
+    "verdict": "distance",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2658,
+    "firstTextMs": 2656,
+    "usage": {
+     "input": 1438,
+     "output": 173
+    },
+    "cost": 0.00172725,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"distance\",\"confidence\":\"high\",\"summary\":\"The page is slow because the site's server is far away and not using a content delivery network (CDN).\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"timeline.tcp_ms\",\"timeline.tls_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This delay is not your fault. The site is located far away and lacks a regional server near you.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"The issue is caused by physical distance to the website's server.\"}]},\"for_owner\":[{\"fix\":\"Deploy a CDN or edge caching to terminate TLS and serve assets closer to visitors.\",\"impact\":\"high\",\"evidence\":[\"server.cdn\",\"server.distance_km\",\"whatif.half_the_latency_saves_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "huge-images",
+    "expected": "page",
+    "verdict": "page",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3886,
+    "firstTextMs": 2247,
+    "usage": {
+     "input": 1428,
+     "output": 223
+    },
+    "cost": 0.00190725,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"page\",\"confidence\":\"high\",\"summary\":\"The page is slow because it is extremely heavy to download, largely due to an oversized 8.2 MB image.\",\"evidence\":[\"requests.largest_file_kb\",\"requests.total_kb\",\"page.main_content_ms\",\"timeline.server_wait_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This delay is not your fault. The website is transferring huge files that take several seconds to load over normal internet speeds.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your computer and internet connection are performing well; the site owner needs to optimize their images.\"}]},\"for_owner\":[{\"fix\":\"Compress and properly resize banner-final.png or convert it to modern formats like WebP or AVIF.\",\"impact\":\"high\",\"evidence\":[\"requests.largest_file\",\"requests.largest_file_kb\"]},{\"fix\":\"Eliminate or defer the 2 render-blocking resources delaying initial rendering.\",\"impact\":\"medium\",\"evidence\":[\"requests.render_blocking\",\"page.first_paint_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "blocking-scripts",
+    "expected": "page",
+    "verdict": "page",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2965,
+    "firstTextMs": 1737,
+    "usage": {
+     "input": 1430,
+     "output": 193
+    },
+    "cost": 0.00179625,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"page\",\"confidence\":\"high\",\"summary\":\"The website took a long time to load because the page itself is heavy and takes several seconds to build, not because of your connection or device.\",\"evidence\":[\"timeline.page_build_ms\",\"requests.largest_file_kb\",\"requests.render_blocking\",\"page.first_paint_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowness is caused by how the website was built, not by your internet connection or computer.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"There is nothing wrong with your computer or network connection.\"}]},\"for_owner\":[{\"fix\":\"Split and compress the large JavaScript bundle (app.bundle.js is 2.9 MB) and reduce render-blocking resources.\",\"impact\":\"high\",\"evidence\":[\"requests.largest_file_kb\",\"requests.render_blocking\",\"timeline.page_build_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "ad-heavy-news",
+    "expected": "third_party",
+    "verdict": "third_party",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2906,
+    "firstTextMs": 1841,
+    "usage": {
+     "input": 1431,
+     "output": 192
+    },
+    "cost": 0.00179325,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"third_party\",\"confidence\":\"high\",\"summary\":\"This page loads slowly because most of its data and resources come from external third-party services and ads.\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"third_party.domains\",\"requests.total\",\"page.fully_loaded_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"The slowdown is caused by third-party scripts and resources embedded on the site, not your connection or computer.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"The issue is caused by the site's external integrations and scripts, not your device or connection.\"}]},\"for_owner\":[{\"fix\":\"Audit and reduce third-party tags, scripts, and embedded domains to decrease total requests and payload weight.\",\"impact\":\"high\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"third_party.domains\",\"requests.total\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-hotel-wifi",
+    "expected": "your_network",
+    "verdict": "your_network",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2106,
+    "firstTextMs": 2105,
+    "usage": {
+     "input": 1474,
+     "output": 166
+    },
+    "cost": 0.001728,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"your_network\",\"confidence\":\"high\",\"summary\":\"Your internet connection is currently very slow and has high latency, which is making this site and other websites load slowly.\",\"evidence\":[\"visitor.network_speed_mbps\",\"visitor.network_rtt_ms\",\"visitor.other_sites_median_first_byte_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"Your internet connection has low bandwidth and high delay, slowing down page loads across the web. Changing your connection will help.\",\"actions\":[{\"action\":\"switch_network\",\"why\":\"Your current connection speed is under 1 Mbps and latency is high (550 ms).\"},{\"action\":\"turn_off_vpn\",\"why\":\"A VPN or proxy could be adding significant network delay.\"}]},\"for_owner\":[]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-vpn",
+    "expected": "your_network",
+    "verdict": "your_network",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3689,
+    "firstTextMs": 2144,
+    "usage": {
+     "input": 1451,
+     "output": 236
+    },
+    "cost": 0.00197325,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"your_network\",\"confidence\":\"high\",\"summary\":\"The page is loading slowly because your internet connection has high delay. Other websites are also responding slowly on your connection.\",\"evidence\":[\"visitor.network_rtt_ms\",\"visitor.other_sites_median_first_byte_ms\",\"timeline.tls_ms\",\"page.first_byte_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"Your internet connection has significant latency, slowing down all sites you visit. Switching to a better connection or turning off a VPN should speed things up.\",\"actions\":[{\"action\":\"switch_network\",\"why\":\"Your network has high delay (350 ms round-trip time), slowing down every web request.\"},{\"action\":\"turn_off_vpn\",\"why\":\"A VPN or proxy can add substantial latency to your connection.\"}]},\"for_owner\":[{\"fix\":\"Enable TLS session resumption and HTTP/3 (QUIC) to minimize round-trip penalties for users with high-latency connections.\",\"impact\":\"medium\",\"evidence\":[\"timeline.tls_ms\",\"timeline.tcp_ms\",\"visitor.network_rtt_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "out-of-memory",
+    "expected": "your_computer",
+    "verdict": "your_computer",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3501,
+    "firstTextMs": 2343,
+    "usage": {
+     "input": 1440,
+     "output": 183
+    },
+    "cost": 0.00176625,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"your_computer\",\"confidence\":\"high\",\"summary\":\"The page is loading slowly because your computer is running low on memory and its processor is heavily overloaded.\",\"evidence\":[\"visitor.free_memory_pct\",\"visitor.cpu_busy_pct\",\"timeline.page_build_ms\",\"page.input_delay_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"Your computer's memory and processor are almost completely maxed out, which makes pages take much longer to display and respond.\",\"actions\":[{\"action\":\"close_tabs\",\"why\":\"Closing extra browser tabs and apps will free up system memory and CPU power.\"}]},\"for_owner\":[{\"fix\":\"Optimize client-side execution and reduce render-blocking resources to minimize main-thread processing overhead.\",\"impact\":\"medium\",\"evidence\":[\"timeline.page_build_ms\",\"page.input_delay_ms\"]}]}"
+     }
+    ]
+   }
+  ]
+ },
+ "claude-haiku-5-5": {
+  "provider": "anthropic",
+  "model": "claude-haiku-5-5",
+  "enforceSchema": true,
+  "date": "2026-12-17T10:41:53.155Z",
+  "results": [
+   {
+    "id": "fast-cdn-site",
+    "expected": "healthy",
+    "verdict": "healthy",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3135,
+    "firstTextMs": 2319,
+    "usage": {
+     "input": 2962,
+     "output": 367
+    },
+    "cost": 0.0004797,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"healthy\",\"confidence\":\"high\",\"summary\":\"The page loaded quickly. The first content appeared at about 1.1 seconds, the server answered in 190 ms, and the page scored 90 with no failed requests.\",\"evidence\":[\"page.score\",\"page.main_content_ms\",\"page.first_byte_ms\",\"requests.failed\"],\"for_you\":{\"can_fix\":false,\"message\":\"Nothing on this page or your connection is meaningfully slow. The page loaded normally for you, so there is nothing you need to do.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Page load times were within normal range on your connection and computer.\"}]},\"for_owner\":[]}"
+     }
+    ]
+   },
+   {
+    "id": "healthy-but-noisy",
+    "expected": "healthy",
+    "verdict": "page",
+    "success": false,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 4082,
+    "firstTextMs": 2250,
+    "usage": {
+     "input": 2961,
+     "output": 825
+    },
+    "cost": 0.0007086,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"page\",\"confidence\":\"medium\",\"summary\":\"The server answered quickly and the connection is fine. The page itself is slow to build, with 520 ms of page construction and 2 render-blocking files delaying the main content to about 980 ms.\",\"evidence\":[\"timeline.page_build_ms\",\"requests.render_blocking\",\"page.main_content_ms\",\"timeline.server_wait_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowness isn't caused by your connection or computer. The site's page loads heavy content before showing the main text, so it's not your fault and there's nothing you need to change.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your connection and computer were both healthy during this visit, and the server responded quickly.\"}]},\"for_owner\":[{\"fix\":\"Defer or async the 2 render-blocking scripts or move them below the main content so the page can paint sooner.\",\"impact\":\"high\",\"evidence\":[\"requests.render_blocking\",\"page.main_content_ms\",\"timeline.page_build_ms\"]},{\"fix\":\"Audit the 31 third-party domains and remove or lazy-load non-essential widgets, since they account for 44% of bytes.\",\"impact\":\"medium\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"third_party.domains\"]},{\"fix\":\"Compress or resize hero.webp, the largest file at 140 KB, and serve it at the displayed dimensions.\",\"impact\":\"low\",\"evidence\":[\"requests.largest_file\",\"requests.largest_file_kb\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-backend-cache-miss",
+    "expected": "server",
+    "verdict": "server",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3448,
+    "firstTextMs": 1544,
+    "usage": {
+     "input": 2964,
+     "output": 457
+    },
+    "cost": 0.0005249000000000001,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"server\",\"confidence\":\"high\",\"summary\":\"The page waited about 2.8 seconds for the store's server to start answering, while the server sits only 291 km away and other sites answered quickly for this visitor. The delay is on the server side, not in your connection or device.\",\"evidence\":[\"timeline.server_wait_ms\",\"server.cdn_cache\",\"visitor.other_sites_median_first_byte_ms\",\"server.distance_km\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowness is not your fault. The store's server was slow to respond, and your connection and computer are fine. Try again later or wait for the site owner to fix it.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your connection, memory and processor all look healthy, so changing anything on your side would not speed this page up.\"}]},\"for_owner\":[{\"fix\":\"Investigate why the origin server takes about 2.8 seconds to generate the first byte: profile slow database queries, add server-side caching for the HTML response, and check for backend bottlenecks.\",\"impact\":\"high\",\"evidence\":[\"timeline.server_wait_ms\",\"page.first_byte_ms\"]},{\"fix\":\"Enable Cloudflare caching for HTML where safe, since the current response is a cache MISS, so repeat visits are not forced to the origin every time.\",\"impact\":\"high\",\"evidence\":[\"server.cdn_cache\",\"server.cdn\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-backend-many-tabs",
+    "expected": "server",
+    "verdict": "server",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3047,
+    "firstTextMs": 1164,
+    "usage": {
+     "input": 2943,
+     "output": 447
+    },
+    "cost": 0.0005177999999999999,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"server\",\"confidence\":\"high\",\"summary\":\"The page waited about 3.3 seconds for the server to start answering, while the server is only 24 km away and other sites on your connection answered quickly. The slowness comes from the page's server doing work before responding.\",\"evidence\":[\"timeline.server_wait_ms\",\"server.distance_km\",\"visitor.other_sites_median_first_byte_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowness is not caused by your connection or computer. The site's server was slow to respond, so the page took a while to start loading. It is not your fault.\",\"actions\":[{\"action\":\"retry_later\",\"why\":\"The delay is on the site's server, so it may load faster at a later time.\"}]},\"for_owner\":[{\"fix\":\"Profile the server-side page generation (backend queries, template rendering, uncached API calls) since server wait is about 3330 ms while the network path is only a few tens of ms; add response caching for the page or its data.\",\"impact\":\"high\",\"evidence\":[\"timeline.server_wait_ms\",\"timeline.page_build_ms\",\"server.minimum_round_trip_ms\"]},{\"fix\":\"Place a CDN in front of the site, or cache full HTML responses at the edge, so repeat visitors are not waiting on origin generation.\",\"impact\":\"medium\",\"evidence\":[\"server.cdn\",\"page.first_byte_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "far-away-no-cdn",
+    "expected": "distance",
+    "verdict": "distance",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 4006,
+    "firstTextMs": 2413,
+    "usage": {
+     "input": 2966,
+     "output": 802
+    },
+    "cost": 0.0006976,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"distance\",\"confidence\":\"high\",\"summary\":\"The page is slow mainly because the server is about 14,000 km away with no nearby CDN copy, so each connection setup round trip takes a long time. The server itself answers reasonably quickly and your connection is fine.\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"server.minimum_round_trip_ms\",\"timeline.tls_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowness is not your fault. The site's server is far from you and the site doesn't use a nearby copy, so each step takes longer. Your connection and computer look fine.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your network speed, latency and memory all look normal, and other sites loaded quickly for you.\"}]},\"for_owner\":[{\"fix\":\"Serve the site through a CDN with edge locations near visitors, or host it in a region closer to them, so connection setup (TCP and TLS) is not dominated by long round trips.\",\"impact\":\"high\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"timeline.tcp_ms\",\"timeline.tls_ms\"]},{\"fix\":\"Remove or defer the 2 render-blocking scripts or stylesheets and inline critical CSS so the main content does not wait on them.\",\"impact\":\"low\",\"evidence\":[\"requests.render_blocking\",\"page.main_content_ms\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "far-away-helsinki",
+    "expected": "distance",
+    "verdict": "distance",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": false,
+    "validFirst": false,
+    "ms": 6391,
+    "firstTextMs": 2088,
+    "usage": {
+     "input": 6536,
+     "output": 1436
+    },
+    "cost": 0.0013716,
+    "attempts": [
+     {
+      "stage": "schema",
+      "errors": [
+       "$.evidence: 5 items, the limit is 4"
+      ],
+      "reply": "{\"verdict\":\"distance\",\"confidence\":\"medium\",\"summary\":\"The page is slow mainly because the server is far away (about 6,750 km) and no nearby CDN copy exists, so each connection setup and request takes many long round trips. Your own connection and computer look fine.\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"server.minimum_round_trip_ms\",\"timeline.tls_ms\",\"whatif.half_the_latency_saves_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowdown is not your fault. The site's server is far from you and the site doesn't use a nearby copy, so pages take longer to start loading. Your connection and computer are performing normally.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your connection speed, round-trip time, memory and CPU were all within normal range, and other sites loaded quickly for you.\"}]},\"for_owner\":[{\"fix\":\"Put the site behind a CDN with edge locations near your visitors, so static assets and ideally HTML are served from a nearby node instead of a server about 6,750 km away.\",\"impact\":\"high\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"whatif.half_the_latency_saves_ms\"]},{\"fix\":\"Remove render-blocking scripts or defer them, and inline critical CSS, to cut the delay before the main content appears.\",\"impact\":\"medium\",\"evidence\":[\"requests.render_blocking\",\"page.main_content_ms\",\"timeline.page_build_ms\"]},{\"fix\":\"Compress or resize hero.webp (140 KB) and serve responsive image sizes to reduce download time.\",\"impact\":\"low\",\"evidence\":[\"requests.largest_file\",\"requests.largest_file_kb\"]}]}"
+     },
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"distance\",\"confidence\":\"medium\",\"summary\":\"The page is slow mainly because the server is far away (about 6,750 km) and no nearby CDN copy exists, so each connection setup and request takes many long round trips. Your own connection and computer look fine.\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"server.minimum_round_trip_ms\",\"timeline.tls_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This slowdown is not your fault. The site's server is far from you and the site doesn't use a nearby copy, so pages take longer to start loading. Your connection and computer are performing normally.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your connection speed, round-trip time, memory and CPU were all within normal range, and other sites loaded quickly for you.\"}]},\"for_owner\":[{\"fix\":\"Put the site behind a CDN with edge locations near your visitors, so static assets and ideally HTML are served from a nearby node instead of a server about 6,750 km away.\",\"impact\":\"high\",\"evidence\":[\"server.distance_km\",\"server.cdn\",\"whatif.half_the_latency_saves_ms\"]},{\"fix\":\"Remove render-blocking scripts or defer them, and inline critical CSS, to cut the delay before the main content appears.\",\"impact\":\"medium\",\"evidence\":[\"requests.render_blocking\",\"page.main_content_ms\",\"timeline.page_build_ms\"]},{\"fix\":\"Compress or resize hero.webp (140 KB) and serve responsive image sizes to reduce download time.\",\"impact\":\"low\",\"evidence\":[\"requests.largest_file\",\"requests.largest_file_kb\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "huge-images",
+    "expected": "page",
+    "verdict": "page",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3404,
+    "firstTextMs": 1373,
+    "usage": {
+     "input": 2966,
+     "output": 520
+    },
+    "cost": 0.0005566,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"page\",\"confidence\":\"high\",\"summary\":\"The server answered quickly and the content is served from a nearby CDN cache, but the page is very heavy: a single 8.2 MB banner image and 14.3 MB total make the main content appear after about 6.9 seconds.\",\"evidence\":[\"page.main_content_ms\",\"requests.largest_file_kb\",\"requests.total_kb\",\"timeline.server_wait_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"Your connection, computer and the site's server were all fine. The page itself is very large, so it took a long time to finish showing. This is not your fault.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your network speed, memory and processor usage were all normal, so no changes on your side will noticeably help.\"}]},\"for_owner\":[{\"fix\":\"Replace banner-final.png (8.2 MB) with a compressed WebP or AVIF image at the displayed size, and serve responsive sizes with srcset.\",\"impact\":\"high\",\"evidence\":[\"requests.largest_file\",\"requests.largest_file_kb\",\"page.main_content_ms\"]},{\"fix\":\"Defer or async the 2 render-blocking scripts and inline critical CSS so the main content does not wait for them.\",\"impact\":\"medium\",\"evidence\":[\"requests.render_blocking\",\"page.first_paint_ms\"]},{\"fix\":\"Reduce total page weight (currently 14.3 MB across 48 requests) by lazy-loading below-the-fold images and removing unused assets.\",\"impact\":\"medium\",\"evidence\":[\"requests.total_kb\",\"requests.total\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "blocking-scripts",
+    "expected": "page",
+    "verdict": "page",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3124,
+    "firstTextMs": 1295,
+    "usage": {
+     "input": 2967,
+     "output": 482
+    },
+    "cost": 0.0005377,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"page\",\"confidence\":\"high\",\"summary\":\"The server answers quickly, but the page is heavy: a 2.9 MB script and 14 render-blocking files make the page take about 4.7 seconds to build before content appears.\",\"evidence\":[\"timeline.page_build_ms\",\"requests.largest_file_kb\",\"requests.render_blocking\",\"page.first_paint_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"The site itself is slow to build its pages. This is not your fault, and your connection, computer and memory all look fine.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your network, computer and the site's server were all responding normally, so there is nothing you need to change.\"}]},\"for_owner\":[{\"fix\":\"Split app.bundle.js (2.9 MB) into smaller route-based chunks, and load non-essential code with defer or dynamic import so the main content is not waiting on it.\",\"impact\":\"high\",\"evidence\":[\"requests.largest_file_kb\",\"timeline.page_build_ms\"]},{\"fix\":\"Reduce the 14 render-blocking requests by inlining critical CSS and adding defer or async to non-critical scripts.\",\"impact\":\"high\",\"evidence\":[\"requests.render_blocking\",\"page.first_paint_ms\"]},{\"fix\":\"Reduce total page weight (4.8 MB across 48 requests) by compressing images and removing unused code.\",\"impact\":\"medium\",\"evidence\":[\"requests.total_kb\",\"requests.total\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "ad-heavy-news",
+    "expected": "third_party",
+    "verdict": "third_party",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 2935,
+    "firstTextMs": 1032,
+    "usage": {
+     "input": 2965,
+     "output": 503
+    },
+    "cost": 0.000548,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"third_party\",\"confidence\":\"high\",\"summary\":\"The page itself answers quickly, but most of its data (81% of bytes) and 47 outside domains come from other companies' ads and scripts, which delay the main content to about 5.6 seconds.\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"third_party.domains\",\"page.main_content_ms\",\"timeline.server_wait_ms\"],\"for_you\":{\"can_fix\":false,\"message\":\"This is not your fault. The site's own server responded quickly, but many outside ads and widgets loaded slowly. Your connection and computer were fine.\",\"actions\":[{\"action\":\"none_needed\",\"why\":\"Your network and computer were healthy, so changing anything on your side would not noticeably help.\"}]},\"for_owner\":[{\"fix\":\"Audit the 47 third-party domains and remove or defer non-essential ad, tracking and widget scripts, loading them after main content renders.\",\"impact\":\"high\",\"evidence\":[\"third_party.share_of_bytes_pct\",\"third_party.domains\"]},{\"fix\":\"Compress or replace the 1.9 MB creative.mp4 autoplay video with a smaller format or lazy-load it so it does not compete with page content.\",\"impact\":\"medium\",\"evidence\":[\"requests.largest_file\",\"requests.largest_file_kb\"]},{\"fix\":\"Reduce layout shift (0.31) by reserving fixed dimensions for ad slots and embeds so content does not jump as they load.\",\"impact\":\"medium\",\"evidence\":[\"page.layout_shift\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-hotel-wifi",
+    "expected": "your_network",
+    "verdict": "your_network",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3684,
+    "firstTextMs": 1575,
+    "usage": {
+     "input": 3014,
+     "output": 515
+    },
+    "cost": 0.0005589000000000001,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"your_network\",\"confidence\":\"high\",\"summary\":\"The page is slow mainly because your own connection is weak: it runs at about 0.9 Mbps with a 550 ms round trip, and other sites you visited were slow too. The server itself answered reasonably fast.\",\"evidence\":[\"visitor.network_speed_mbps\",\"visitor.network_rtt_ms\",\"visitor.other_sites_median_first_byte_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"Your connection is the main bottleneck, not the page. Switching to a faster network or turning off a VPN could noticeably speed things up. Other sites are slow for you too.\",\"actions\":[{\"action\":\"switch_network\",\"why\":\"Your speed is under 2 Mbps and round trips take over 300 ms, so a faster network would help most.\"},{\"action\":\"turn_off_vpn\",\"why\":\"If a VPN is on, it adds extra delay to every request and may be slowing things further.\"}]},\"for_owner\":[{\"fix\":\"Reduce the number and size of render-blocking resources (2 currently) by inlining critical CSS or deferring non-essential scripts, so content can appear sooner on slow connections.\",\"impact\":\"medium\",\"evidence\":[\"requests.render_blocking\",\"page.first_paint_ms\"]},{\"fix\":\"Compress and resize hero.webp (140 KB) and lazy-load below-the-fold images to cut the total 890 KB payload for low-bandwidth visitors.\",\"impact\":\"medium\",\"evidence\":[\"requests.largest_file_kb\",\"requests.total_kb\"]}]}"
+     }
+    ]
+   },
+   {
+    "id": "slow-vpn",
+    "expected": "your_network",
+    "verdict": "your_network",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 3313,
+    "firstTextMs": 2185,
+    "usage": {
+     "input": 2989,
+     "output": 697
+    },
+    "cost": 0.0006474000000000001,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"your_network\",\"confidence\":\"high\",\"summary\":\"The page was slow mainly because your own connection is slow right now: round trips take about 350 ms, and other sites you visited also took well over a second to start responding. The site's server itself answered quickly.\",\"evidence\":[\"visitor.other_sites_median_first_byte_ms\",\"visitor.network_rtt_ms\",\"timeline.server_wait_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"This was mostly your connection, not the page. Other sites were slow for you too. Switching to a faster network or turning off a VPN should help noticeably.\",\"actions\":[{\"action\":\"switch_network\",\"why\":\"Your connection adds about 350 ms per round trip and other sites were also slow, so a different network should load pages faster.\"},{\"action\":\"turn_off_vpn\",\"why\":\"If you use a VPN, it adds extra round trips to every page and can make this kind of delay worse.\"}]},\"for_owner\":[]}"
+     }
+    ]
+   },
+   {
+    "id": "out-of-memory",
+    "expected": "your_computer",
+    "verdict": "your_computer",
+    "success": true,
+    "finalValid": true,
+    "schemaFirst": true,
+    "validFirst": true,
+    "ms": 4501,
+    "firstTextMs": 2452,
+    "usage": {
+     "input": 2981,
+     "output": 846
+    },
+    "cost": 0.0007211,
+    "attempts": [
+     {
+      "stage": null,
+      "errors": [],
+      "reply": "{\"verdict\":\"your_computer\",\"confidence\":\"high\",\"summary\":\"The page was slow to finish building in your browser because your computer is short on free memory and its processor is nearly fully busy. The server answered quickly.\",\"evidence\":[\"visitor.free_memory_pct\",\"visitor.cpu_busy_pct\",\"timeline.page_build_ms\",\"page.input_delay_ms\"],\"for_you\":{\"can_fix\":true,\"message\":\"Your computer is low on memory and its processor is nearly maxed out, so the page takes longer to build and respond. Closing some tabs and apps should help. This is not a problem with the site's server.\",\"actions\":[{\"action\":\"close_tabs\",\"why\":\"Only 4% of memory is free and the processor is 96% busy. You have 71 tabs open, and closing many of them should free resources.\"},{\"action\":\"retry_later\",\"why\":\"If the computer stays busy, the page may still feel slow after closing tabs, so try again once background work has finished.\"}]},\"for_owner\":[{\"fix\":\"Defer or async the 2 render-blocking scripts and inline critical CSS so the main content does not wait on them, reducing main-thread work during page build.\",\"impact\":\"high\",\"evidence\":[\"requests.render_blocking\",\"timeline.page_build_ms\",\"page.main_content_ms\"]},{\"fix\":\"Reduce total page weight (890 KB across 48 requests) by compressing or lazy-loading hero.webp (140 KB) and trimming unused assets.\",\"impact\":\"medium\",\"evidence\":[\"requests.total_kb\",\"requests.largest_file_kb\",\"requests.total\"]}]}"
      }
     ]
    }

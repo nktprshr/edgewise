@@ -27,13 +27,25 @@ It is plain JavaScript (Manifest V3) with no build step.
 
 | Model | Success | Matches schema, first try | All checks, first try | All checks, after retry | Median latency | Cost per 1,000 |
 | --- | --- | --- | --- | --- | --- | --- |
-| qwen3.5:4b-q4_K_M (local, Apple M6) | 9/12 (75%) | 12/12 (100%) | 10/12 (83%) | 12/12 (100%) | 7.1 s | No API cost |
-| gemini-3.8-flash | not run yet | | | | | |
-| claude-haiku-5-5 | not run yet | | | | | |
+| qwen3.5:4b-q4_K_M (local, Apple M6) | 9/12 (75%) | 12/12 (100%) | 9/12 (75%) | 12/12 (100%) | 7.1 s | No API cost |
+| gemini-3.8-flash | 12/12 (100%) | 12/12 (100%) | 12/12 (100%) | 12/12 (100%) | 2.9 s | $1.75 |
+| claude-haiku-5-5 | 11/12 (92%) | 11/12 (92%) | 11/12 (92%) | 12/12 (100%) | 3.4 s | $0.66 |
 
-**Success** means the final reply was valid and named the expected cause. Every reply and validation error is in [`eval/results.json`](eval/results.json).
+One run per model on 17 December 2026, with each API asked to enforce the schema. Costs are in US dollars, calculated from the tokens used and that day's list prices, including retries and thinking. Latency includes retries.
 
-The local model always followed the schema, but twice it cited evidence that wasn't in the report. The retry fixed both. Its three wrong answers were all valid JSON: it found problems on two fast pages, and blamed the server for a delay caused by distance. A schema makes a reply usable, not correct.
+- **Success:** the final reply was valid and named the expected cause.
+- **Matches schema:** the reply was JSON with the right fields, types, allowed values and lengths.
+- **All checks:** it also cited only facts in the report and gave only advice those facts support.
+
+Every reply and validation error is in [`eval/results.json`](eval/results.json).
+
+**What we learned**
+
+- **Gemini Flash** got every report right on the first try and was the fastest. It cost about 2.7 times as much as Claude Haiku.
+- **Claude Haiku** cost the least of the two paid models. It once listed 5 pieces of evidence when the limit is 4, and the retry fixed it. Its one wrong answer blamed the page on a site that was already fast.
+- **Qwen** ran on the laptop for free but took about twice as long. It needed three retries: two for citing facts that weren't in the report, and one for advice the facts didn't support. It found problems on two fast sites and blamed the server for a delay caused by distance.
+- **Every wrong answer was valid JSON.** A schema makes a reply usable, not correct. That is why success is measured separately.
+- With only 12 reports, one answer moves a score by 8 points, so the gap between Gemini and Claude is too small to call a winner on accuracy.
 
 ### How a reply is checked
 
