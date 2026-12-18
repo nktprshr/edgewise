@@ -45,6 +45,11 @@ async function withReplies(provider, replies, fn) {
   await test('evidence that is not in the report is rejected', () => { const r = check((d) => { d.evidence = ['page.vibes']; }); eq(r.stage, 'evidence'); has(r.errors, 'page.vibes'); });
   await test('"close tabs" is rejected when memory and CPU are fine', () => has(check((d) => { d.for_you = { can_fix: true, message: 'Close tabs.', actions: [{ action: 'close_tabs', why: 'x' }] }; }).errors, 'close_tabs'));
   await test('"close tabs" is accepted when memory is low', () => eq(check((d) => { d.verdict = 'your_computer'; d.for_you = { can_fix: true, message: 'Close tabs.', actions: [{ action: 'close_tabs', why: 'x' }] }; }, { ...facts, 'visitor.free_memory_pct': 4 }).ok, true));
+  await test("Chrome's connection estimate alone doesn't support network advice", () => {
+    eq(S.supports({ 'visitor.network_speed_mbps': 1.5, 'visitor.network_rtt_ms': 400 }).network, false);
+    eq(S.supports({ 'visitor.network_speed_mbps': 1.5, 'visitor.other_sites_measured': 2, 'visitor.other_sites_median_first_byte_ms': 1500 }).network, false);
+    eq(S.supports({ 'visitor.other_sites_measured': 3, 'visitor.other_sites_median_first_byte_ms': 1500 }).network, true);
+  });
   await test('blaming the network needs a slow connection', () => has(check((d) => { d.verdict = 'your_network'; }).errors, 'your_network'));
   await test('can_fix must agree with the actions', () => has(check((d) => { d.for_you.can_fix = true; }).errors, 'can_fix is true'));
   await test('the API copy of the schema has no size limits', () => eq(/minLength|maxLength|minItems|maxItems/.test(JSON.stringify(S.forApi(S.SCHEMA))), false));

@@ -21,7 +21,7 @@ It is plain JavaScript (Manifest V3) with no build step.
 | Validate every reply | [`ai/schema.js`](ai/schema.js): `check()` |
 | Retry once, including the error | [`ai/diagnose.js`](ai/diagnose.js): `run()` and `retryPrompt()` |
 | Same tasks on several models | [`eval/`](eval/): 12 saved reports with known answers, and the page that runs them |
-| Tests | [`tests/`](tests/): 33 tests that run without API keys |
+| Tests | [`tests/`](tests/): 34 tests that run without API keys |
 
 ### Results
 
@@ -51,7 +51,7 @@ Every reply and validation error is in [`eval/results.json`](eval/results.json).
 
 1. **Parse:** is it JSON?
 2. **Schema:** are the fields, types, allowed values and lengths right?
-3. **Evidence:** does it cite only facts that are in the report, and give only advice those facts support? For example, "close some tabs" is rejected unless memory is low or the CPU is busy.
+3. **Evidence:** does it cite only facts that are in the report, and give only advice those facts support? For example, "close some tabs" is rejected unless memory is low or the CPU is busy, and "try another network" is rejected unless at least 3 other sites were also slow. Chrome's own connection-speed estimate isn't enough on its own, because it is partly based on the page being diagnosed.
 
 If a check fails, Edgewise sends the exact errors back and asks once more. If the second reply also fails, it shows no diagnosis.
 

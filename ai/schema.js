@@ -90,8 +90,9 @@
   // What the report must show before the visitor's own setup can be blamed, or advice given about it.
   function supports(facts) {
     const computer = facts['visitor.free_memory_pct'] < 10 || facts['visitor.cpu_busy_pct'] > 85;
-    const network = facts['visitor.other_sites_median_first_byte_ms'] > 1000
-      || facts['visitor.network_rtt_ms'] >= 300 || facts['visitor.network_speed_mbps'] < 2;
+    // Only slowness on several other sites counts. Chrome's own speed and latency estimates (navigator.connection)
+    // are partly based on the page just loaded, so a slow, far-away site would make the visitor look slow too.
+    const network = facts['visitor.other_sites_measured'] >= 3 && facts['visitor.other_sites_median_first_byte_ms'] > 1000;
     return { computer, network };
   }
 
@@ -104,12 +105,12 @@
     d.for_owner.forEach((f, i) => cite(f.evidence, `$.for_owner[${i}].evidence`));
 
     const ok = supports(facts);
-    if (d.verdict === 'your_network' && !ok.network) errors.push('$.verdict: "your_network" is not supported, the visitor.* facts show a normal connection');
+    if (d.verdict === 'your_network' && !ok.network) errors.push('$.verdict: "your_network" is not supported: fewer than 3 other sites were measured, or they were not slow');
     if (d.verdict === 'your_computer' && !ok.computer) errors.push('$.verdict: "your_computer" is not supported, the visitor.* facts show enough free memory and CPU');
     d.for_you.actions.forEach((a, i) => {
       const path = `$.for_you.actions[${i}].action`;
       if (a.action === 'close_tabs' && !ok.computer) errors.push(`${path}: "close_tabs" needs low free memory or a busy CPU in the report`);
-      if ((a.action === 'switch_network' || a.action === 'turn_off_vpn') && !ok.network) errors.push(`${path}: "${a.action}" needs a slow connection in the report`);
+      if ((a.action === 'switch_network' || a.action === 'turn_off_vpn') && !ok.network) errors.push(`${path}: "${a.action}" needs at least 3 other sites with a median first byte over 1000 ms`);
     });
     const fixes = d.for_you.actions.filter((a) => ['close_tabs', 'switch_network', 'turn_off_vpn'].includes(a.action));
     if (d.for_you.can_fix && !fixes.length) errors.push('$.for_you: can_fix is true but no action would fix anything');

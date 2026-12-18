@@ -18,7 +18,8 @@ Rules:
 - Facts that are missing were not measured. Do not guess them or cite them.
 - A many-tabs count alone is not evidence of a slow computer.
 - Suggest "close_tabs" only if visitor.free_memory_pct is under 10 or visitor.cpu_busy_pct is over 85.
-- Suggest "switch_network" or "turn_off_vpn" only if visitor.other_sites_median_first_byte_ms is over 1000, visitor.network_rtt_ms is 300 or more, or visitor.network_speed_mbps is under 2.
+- Suggest "switch_network" or "turn_off_vpn", or blame the visitor's network, only if visitor.other_sites_measured is 3 or more and visitor.other_sites_median_first_byte_ms is over 1000.
+- visitor.network_speed_mbps and visitor.network_rtt_ms are Chrome's rough estimates, partly based on this page. Never call the visitor's connection slow because of them alone.
 - Set can_fix to true only when one of those three actions applies. Otherwise set it to false, use "retry_later" or "none_needed", and tell the visitor plainly that it is not their fault.
 - whatif.* facts are estimates already calculated for you. Never calculate your own.
 - Write for someone who is not an engineer in "summary" and "for_you". Be specific and technical in "for_owner". Use an empty "for_owner" list if nothing needs fixing.
