@@ -51,6 +51,7 @@ Real runs on `www.deccanherald.com` with `gemini-3.8-flash`, 24 December 2026. T
 
 | Question | Tools used | Outcome | Log |
 |---|---|---|---|
+| Which trackers slow this page down the most, and how much faster is it without them? | `find_trackers`, then `measure_without` ×4 | Google Ads: 1.0 s (34%) faster without it. All 10 trackers: 1.5 s (57%) faster without them. Taboola and Microsoft Clarity: too close to call | [log](logs/which-trackers-slow-this-page.md) |
 | Is this page really slow, or did I just get one bad load? | `measure_page` | Consistently slow: 3.1 to 4.4 s over 3 loads, median 3.7 s | [log](logs/is-this-page-really-slow.md) |
 | Tell me when this page takes longer than 5 seconds to load. | `watch_page` | Checks every 5 minutes; it took 2.7 s at the time | [log](logs/tell-me-when-it-is-slow.md) |
 
