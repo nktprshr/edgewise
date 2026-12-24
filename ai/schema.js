@@ -72,6 +72,10 @@
       if (schema.minLength && value.trim().length < schema.minLength) errors.push(`${path}: must not be empty`);
       if (schema.maxLength && value.length > schema.maxLength) errors.push(`${path}: ${value.length} characters, the limit is ${schema.maxLength}`);
     }
+    if (t === 'number') {
+      if (schema.minimum != null && value < schema.minimum) errors.push(`${path}: ${value} is below the minimum of ${schema.minimum}`);
+      if (schema.maximum != null && value > schema.maximum) errors.push(`${path}: ${value} is above the maximum of ${schema.maximum}`);
+    }
     if (t === 'array') {
       if (schema.minItems && value.length < schema.minItems) errors.push(`${path}: needs at least ${schema.minItems} item(s)`);
       if (schema.maxItems != null && value.length > schema.maxItems) errors.push(`${path}: ${value.length} items, the limit is ${schema.maxItems}`);

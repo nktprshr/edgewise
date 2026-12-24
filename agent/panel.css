@@ -1,0 +1,36 @@
+/* The agent's side panel. Colours and shared styles come from popup.css. */
+body { width: auto; min-width: 0; max-height: none; font-size: 14px; }
+main { padding: 14px 16px 32px; max-width: 760px; margin: 0 auto; }
+.ag-top { display: flex; justify-content: space-between; align-items: center; }
+h1 { font-size: 18px; margin: 0; }
+.ag-label { display: block; font-weight: 600; margin: 12px 0 6px; }
+textarea { width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ag-examples { display: grid; gap: 6px; margin: 8px 0 12px; }
+.ag-examples button { text-align: left; font-size: 12.5px; background: none; color: var(--accent); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; }
+.ag-bar { display: flex; gap: 8px; }
+.ag-bar #agExport, .ag-watches button { border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 6px 12px; }
+.ag-steps { list-style: none; margin: 14px 0 0; padding: 0; }
+.ag-steps > li { margin-bottom: 10px; }
+.ag-query { color: var(--muted); font-size: 12px; }
+.ag-step { border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+.ag-step p { margin: 0 0 6px; overflow-wrap: anywhere; }
+.ag-tool { font: 600 12.5px ui-monospace, Menlo, monospace; color: var(--accent); }
+.ag-args { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.ag-result { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
+.ag-result.bad { color: var(--bad); }
+.ag-step details { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.ag-step pre { background: var(--surface); border-radius: 8px; padding: 8px 10px; margin: 6px 0 0; max-height: 240px; overflow: auto; font-size: 11px; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--text); }
+.ag-list { margin: 4px 0 0; padding: 0; list-style: none; }
+.ag-list li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.ag-list span { color: var(--muted); font-size: 12px; text-align: right; }
+.ag-compare { display: grid; grid-template-columns: auto 1fr auto; gap: 5px 8px; align-items: center; font-size: 12.5px; margin: 4px 0 6px; }
+.ag-compare i { height: 10px; border-radius: 3px; background: var(--accent); min-width: 2px; }
+.ag-compare i.without { background: var(--good); }
+.ag-compare b { font-variant-numeric: tabular-nums; }
+.ag-answer { border: 1px solid var(--accent); border-radius: 10px; padding: 0 14px 12px; margin-top: 12px; }
+.ag-answer p { margin: 0; font-size: 15px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ag-watches { list-style: none; margin: 0; padding: 0; }
+.ag-watches li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); overflow-wrap: anywhere; }
+.ag-watches small { display: block; color: var(--muted); }
+.ag-watches .over { color: var(--bad); }

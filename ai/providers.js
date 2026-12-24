@@ -14,7 +14,8 @@
     anthropic: { label: 'Claude Haiku', model: 'claude-haiku-5-5', baseUrl: 'https://api.anthropic.com', needsKey: true },
   };
   const PRICES = {
-    'gemini-3.8-flash': { input: 0.75, output: 3.75 }, // until 2026-12-31, then 1.50 / 7.50
+    // Google's price doubles on 2027-01-01.
+    'gemini-3.8-flash': Date.now() < Date.UTC(2027, 0, 1) ? { input: 0.75, output: 3.75 } : { input: 1.50, output: 7.50 },
     'gemini-3.5-flash-lite': { input: 0.30, output: 2.50 },
     'claude-haiku-5-5': { input: 0.10, output: 0.50 }, // prompts up to 100K tokens
     'claude-haiku-4-5': { input: 1.00, output: 5.00 },
@@ -147,5 +148,5 @@
     return name + ' returned an error: ' + e.message;
   }
 
-  root.EdgewiseProviders = { PROVIDERS, PRICES, ProviderError, stream, cost, explain };
+  root.EdgewiseProviders = { PROVIDERS, PRICES, ProviderError, post, stream, cost, explain };
 })(typeof self !== 'undefined' ? self : globalThis);

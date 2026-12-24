@@ -113,7 +113,7 @@ footer button { border: 1px solid var(--border); background: var(--surface); bor
 .empty { color: var(--muted); padding: 24px 0; text-align: center; }
 
 /* Diagnose */
-.tabs button { padding: 8px 9px; white-space: nowrap; }
+.tabs button { padding: 8px 6px; white-space: nowrap; }
 .dx-bar { display: flex; gap: 8px; align-items: center; margin-top: 12px; }
 .dx-bar select, #dxSave { font: inherit; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); }
 .dx-run { border: 0; border-radius: 8px; padding: 7px 14px; background: #2f5fc4; color: #fff; font-weight: 600; }

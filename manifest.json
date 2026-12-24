@@ -1,15 +1,19 @@
 {
   "manifest_version": 3,
   "name": "Edgewise",
-  "version": "0.2.0",
-  "description": "Why is this page slow? Core Web Vitals, request paths, a CDN edge map, and a validated AI diagnosis from a local or cloud model.",
+  "version": "0.3.0",
+  "description": "Why is this page slow? Measures any page, explains it with AI, and runs an agent that tests which trackers slow it down.",
   "permissions": [
     "webRequest",
     "storage",
     "tabs",
     "tts",
     "system.cpu",
-    "system.memory"
+    "system.memory",
+    "sidePanel",
+    "declarativeNetRequestWithHostAccess",
+    "alarms",
+    "notifications"
   ],
   "host_permissions": [
     "<all_urls>"
@@ -49,5 +53,8 @@
   "options_ui": {
     "page": "options/options.html",
     "open_in_tab": true
+  },
+  "side_panel": {
+    "default_path": "agent/panel.html"
   }
 }

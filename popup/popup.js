@@ -345,8 +345,8 @@ function exportHar() {
 }
 
 // ---------- wiring
-document.querySelectorAll('.tabs button').forEach((b) => b.addEventListener('click', () => {
-  document.querySelectorAll('.tabs button').forEach((x) => x.classList.toggle('active', x === b));
+document.querySelectorAll('.tabs button[data-tab]').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.tabs button[data-tab]').forEach((x) => x.classList.toggle('active', x === b));
   document.querySelectorAll('.tab').forEach((t) => t.classList.toggle('active', t.id === 'tab-' + b.dataset.tab));
   if (b.dataset.tab === 'map' && state.report) renderMap();
   if (b.dataset.tab === 'paths' && state.report) renderPaths();
@@ -356,6 +356,13 @@ document.querySelectorAll('#filters button').forEach((b) => b.addEventListener('
   state.filter = b.dataset.f;
   if (state.report) renderRequests();
 }));
+// The agent lives in Chrome's side panel, because this popup closes (and would stop it) at the first click elsewhere.
+let windowId = null;
+if (IS_EXTENSION) chrome.windows.getCurrent().then((w) => { windowId = w.id; });
+$('openAgent').addEventListener('click', () => {
+  if (!IS_EXTENSION) { window.open('../agent/panel.html'); return; }
+  chrome.sidePanel.open({ windowId }).then(() => window.close());
+});
 $('refresh').addEventListener('click', run);
 $('exportHar').addEventListener('click', () => state.report && exportHar());
 $('demoMode').addEventListener('click', () => {

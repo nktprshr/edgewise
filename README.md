@@ -5,11 +5,70 @@
 Edgewise is a Chrome extension for people who troubleshoot websites. It measures a page without DevTools, maps the CDN servers that delivered it, and asks a model of your choice to explain the cause.
 
 - **Overview:** Core Web Vitals, a page load timeline, and rule-based insights
-- **Diagnose (new in week 2):** one main cause, what a visitor can do, and what the site owner should fix
+- **Agent (new in week 3):** runs experiments to answer questions such as "which trackers slow this page down the most?"
+- **Diagnose (week 2):** one main cause, what a visitor can do, and what the site owner should fix
 - **Requests, Paths, Edge map:** every request, the CDN route it took, and where it came from
 - **Export HAR:** for deeper analysis
 
 It is plain JavaScript (Manifest V3) with no build step.
+
+## Week 3: an agent that runs experiments
+
+Ask "Which trackers slow this page down the most, and how much faster is it without them?" A model can't answer that alone: it can't load the page, time it, or block anything. Edgewise gives it four tools and lets it choose the next step from each result.
+
+### The loop
+
+```
+Query 1  [question]                                     -> tool call -> result
+Query 2  [question, call 1, result 1]                   -> tool call -> result
+Query 3  [question, call 1, result 1, call 2, result 2] -> final answer
+```
+
+The model remembers nothing between queries, so [`agent/agent.js`](agent/agent.js) sends the whole history every time. The side panel shows each query, the model's reason, the tool call and the result as they happen. A run gets at most 6 tool calls, enforced in code, because one experiment can take a minute. After that the model has to answer from the results it has.
+
+### The tools
+
+All four are in [`agent/tools.js`](agent/tools.js), each with a described JSON Schema. Every call must include a short `reason`, which the panel shows.
+
+| Tool | Arguments | What it does |
+|---|---|---|
+| `measure_page` | `url` | Loads the page 3 times in a background tab, skipping the browser cache. Returns the median, fastest and slowest load |
+| `find_trackers` | `url` | Lists the known trackers on the page: company, purpose, requests and size |
+| `measure_without` | `url`, `companies` | Loads the page 3 times with the chosen trackers and 3 times with them blocked, taking turns. Returns both times and whether the difference is clear |
+| `watch_page` | `url`, `limit_ms`, `every_minutes` | Keeps checking the page and shows a Chrome notification when it goes over the limit. Stops after 200 checks |
+
+**Errors tell the model what to do next.** For example, a wrong company name returns:
+
+```json
+{ "error": "Not found on this page: Nope Inc", "try_next": "Use only these names: Google Ads, Taboola, ..." }
+```
+
+**Code decides whether a difference is real, not the model.** It counts as clear only if every load on one side beat every load on the other and the medians differ by at least 5%. Otherwise the agent is told not to claim that blocking helped or hurt.
+
+### Examples
+
+Real runs on `www.deccanherald.com` with `gemini-3.8-flash`, 24 December 2026. The logs are unedited exports.
+
+| Question | Tools used | Outcome | Log |
+|---|---|---|---|
+| Is this page really slow, or did I just get one bad load? | `measure_page` | Consistently slow: 3.1 to 4.4 s over 3 loads, median 3.7 s | [log](logs/is-this-page-really-slow.md) |
+| Tell me when this page takes longer than 5 seconds to load. | `watch_page` | Checks every 5 minutes; it took 2.7 s at the time | [log](logs/tell-me-when-it-is-slow.md) |
+
+### Try it
+
+1. Add a Gemini API key in **Settings**.
+2. Open a website, click Edgewise, then **Agent**.
+3. Pick a question and click **Run agent**. Keep Chrome open; a run can take a few minutes.
+4. **Export log** saves the conversation, tool calls and results as Markdown, even if you stopped the run early. The API key is never in it.
+
+### Limits
+
+- "Load time" is the browser's load event. Background tabs don't draw, so visual measures such as LCP aren't available.
+- Pages load with your normal cookies, so a page you're signed in to is measured as you see it.
+- The tracker list ([`lib/trackers.js`](lib/trackers.js)) is hand-written. Other companies are reported as unrecognised, not guessed.
+- Blocking one tracker also stops anything it would have loaded, so savings for separate companies don't add up.
+- Three loads per side catch big differences. Small ones are reported as too close to call.
+- Google receives your question, the page address without its query string, and the tool results. It gets no page content.
 
 ## Week 2: validated, streaming AI diagnosis
 
@@ -21,7 +80,7 @@ It is plain JavaScript (Manifest V3) with no build step.
 | Validate every reply | [`ai/schema.js`](ai/schema.js): `check()` |
 | Retry once, including the error | [`ai/diagnose.js`](ai/diagnose.js): `run()` and `retryPrompt()` |
 | Same tasks on several models | [`eval/`](eval/): 12 saved reports with known answers, and the page that runs them |
-| Tests | [`tests/`](tests/): 34 tests that run without API keys |
+| Tests | [`tests/`](tests/): 54 tests that run without API keys, including 20 for the agent |
 
 ### Results
 

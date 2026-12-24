@@ -87,6 +87,88 @@ async function withReplies(provider, replies, fn) {
     cases.forEach((c) => { eq(S.VERDICTS.includes(c.expected), true); const s = S.supports(c.facts); eq([c.id, s.network, s.computer], [c.id, c.expected === 'your_network', c.expected === 'your_computer']); });
   });
 
+  // ---- The agent: tools and loop. Page loads and Gemini's replies are simulated.
+  const T = EdgewiseTools, A = EdgewiseAgent, U = 'https://news.example/';
+  const row = (host, status = 200) => ({ host, status, thirdParty: host !== 'news.example', bytes: 1024 });
+  // A fake browser: `time(blocked, n)` gives the load time of the nth counted load.
+  function fakeLoad(time, { leaky = false } = {}) {
+    const order = [];
+    return { order, withPage: (url, signal, fn) => { let n = 0; return fn(async (blocked = []) => { order.push(blocked.length ? 'without' : 'with');
+      return { loadMs: time(blocked, n++), firstByteMs: 100, rows: [row('news.example'), row('static.criteo.net', blocked.includes('criteo.net') && !leaky ? null : 200), row('cdn.taboola.com', blocked.includes('taboola.com') && !leaky ? null : 200), row('widgets.example.org')] }; }); } };
+  }
+  const why = { reason: 'Testing.' };
+  const saysGemini = (parts) => new Response(JSON.stringify({ candidates: [{ content: { role: 'model', parts } }], usageMetadata: { promptTokenCount: 100, candidatesTokenCount: 10, thoughtsTokenCount: 5 } }));
+  const callPart = (name, args, id) => ({ functionCall: { id, name, args }, thoughtSignature: 'sig-' + id });
+  const runAgent = (tools, more = {}) => A.run({ question: 'Why is it slow?', pageUrl: U, model: 'gemini-3.8-flash', key: 'SECRET-KEY', tools, ...more });
+
+  await test('every tool has a name, a description and a schema that asks for a reason', () => { eq(T.DEFINITIONS.length, 4); T.DEFINITIONS.forEach((d) => { eq([/^[a-z_]+$/.test(d.name), d.description.length > 40, d.parameters.required.includes('reason')], [true, true, true]); }); });
+  await test('a difference counts only when the loads do not overlap', () => {
+    eq(T.compare([3000, 3100, 3200], [2000, 2100, 2200]).clear_difference, true);
+    eq(T.compare([3000, 2100, 3200], [2000, 2150, 2200]).clear_difference, false);
+    eq(T.compare([1030, 1031, 1032], [1000, 1001, 1002]).clear_difference, false);
+    const slower = T.compare([1000, 1000, 1000], [2000, 2000, 2000]); eq([slower.saved_ms, slower.clear_difference], [-1000, true]);
+  });
+  await test('web addresses are completed, and other kinds are refused', async () => {
+    eq(T.cleanUrl('example.com/a#b'), 'https://example.com/a');
+    for (const bad of ['not a url', 'file:///etc/hosts', 'chrome://settings', 'javascript:alert(1)']) eq(!!(await T.create({ load: fakeLoad(() => 1) }).call('measure_page', { ...why, url: bad })).try_next, true);
+  });
+  await test('trackers are named only from the list', async () => { const r = await T.create({ load: fakeLoad(() => 1000) }).call('find_trackers', { ...why, url: U }); eq(r.trackers.map((t) => t.company), ['Criteo', 'Taboola']); eq(r.unrecognised_third_parties, ['widgets.example.org']); });
+  await test('a look-alike domain is not mistaken for a tracker', () => eq([EdgewiseTrackers.find('notcriteo.com'), EdgewiseTrackers.find('x.criteo.com').company], [null, 'Criteo']));
+  await test('an experiment needs find_trackers first, then exact company names', async () => {
+    const t = T.create({ load: fakeLoad(() => 1000) });
+    has([(await t.call('measure_without', { ...why, url: U, companies: ['Criteo'] })).try_next], 'find_trackers');
+    await t.call('find_trackers', { ...why, url: U });
+    has([(await t.call('measure_without', { ...why, url: U, companies: ['Nope'] })).try_next], 'Criteo, Taboola');
+  });
+  await test('an experiment takes turns, and blocks only the chosen company', async () => {
+    const load = fakeLoad((b) => (b.includes('criteo.net') ? 1000 : 3000)), t = T.create({ load });
+    await t.call('find_trackers', { ...why, url: U }); load.order.length = 0;
+    const r = await t.call('measure_without', { ...why, url: U, companies: ['Criteo'] });
+    eq(load.order, ['with', 'without', 'without', 'with', 'with', 'without']); eq([r.saved_ms, r.saved_pct, r.clear_difference, r.tracker_requests_blocked], [2000, 67, true, 1]);
+  });
+  await test('an experiment whose block leaked is thrown away', async () => { const t = T.create({ load: fakeLoad(() => 1000, { leaky: true }) }); await t.call('find_trackers', { ...why, url: U }); has([(await t.call('measure_without', { ...why, url: U, companies: ['Criteo'] })).error], 'got past the block'); });
+  await test('unknown tools and wrong arguments return an error the model can act on', async () => {
+    const t = T.create({ load: fakeLoad(() => 1) });
+    has([(await t.call('fly', {})).try_next], 'measure_page'); has([(await t.call('measure_page', { url: U })).error], 'reason: missing');
+    has([(await t.call('watch_page', { ...why, url: U, limit_ms: 5, every_minutes: 5 })).error], 'below the minimum');
+  });
+  await test('watch_page says when the page is already over the limit', async () => { const r = await T.create({ load: fakeLoad(() => 4000), startWatch: async (w) => ({ ...w, checksLeft: 9 }) }).call('watch_page', { ...why, url: U, limit_ms: 3000, every_minutes: 5 }); eq([r.already_over_limit, r.load_ms_now], [true, 4000]); });
+
+  await test('each query carries everything that came before it', () => withReplies('gemini', [
+    saysGemini([callPart('find_trackers', { ...why, url: U }, 'a')]), saysGemini([callPart('measure_without', { ...why, url: U, companies: ['Criteo'] }, 'b')]), saysGemini([{ text: 'Criteo costs 2 s.' }]),
+  ], async (sent) => {
+    const r = await runAgent(T.create({ load: fakeLoad((b) => (b.length ? 1000 : 3000)) }));
+    eq(sent.map((s) => s.body.contents.length), [1, 3, 5]); eq([r.answer, r.queries, r.calls], ['Criteo costs 2 s.', 3, 2]);
+    const c = sent[2].body.contents; eq(c.slice(0, 3), sent[1].body.contents);
+    eq(c[1].parts[0].thoughtSignature, 'sig-a'); eq([c[2].parts[0].functionResponse.id, c[4].parts[0].functionResponse.response.saved_ms], ['a', 2000]);
+    eq(r.usage, { input: 300, output: 45 });
+  }));
+  await test('a failed tool call goes back to the model instead of ending the run', () => withReplies('gemini', [saysGemini([callPart('measure_without', { ...why, url: U, companies: ['Criteo'] }, 'a')]), saysGemini([{ text: 'ok' }])], async (sent) => { await runAgent(T.create({ load: fakeLoad(() => 1) })); has([sent[1].body.contents[2].parts[0].functionResponse.response.try_next], 'find_trackers'); }));
+  await test('two tool calls in one reply both get a result', () => withReplies('gemini', [saysGemini([callPart('find_trackers', { ...why, url: U }, 'a'), callPart('measure_page', { ...why, url: U }, 'b')]), saysGemini([{ text: 'ok' }])], async (sent) => { await runAgent(T.create({ load: fakeLoad(() => 1) })); eq(sent[1].body.contents[2].parts.map((p) => p.functionResponse.id), ['a', 'b']); }));
+  await test('many tool calls in one reply are cut off at the limit, and each still gets a result', () => withReplies('gemini', [saysGemini([...Array(9)].map((_, i) => callPart('find_trackers', { ...why, url: U }, 'p' + i))), saysGemini([{ text: 'Done.' }])], async (sent) => {
+    let ran = 0; const r = await runAgent({ call: async () => { ran++; return { ok: true }; } });
+    const back = sent[1].body.contents[2].parts.map((p) => p.functionResponse);
+    eq([ran, r.calls, back.length, r.answer], [A.MAX_CALLS, A.MAX_CALLS, 9, 'Done.']); has([back[8].response.error], 'Not run'); eq(sent[1].body.toolConfig.functionCallingConfig.mode, 'NONE');
+    has([A.toMarkdown(r)], '`find_trackers` ×' + A.MAX_CALLS);
+  }));
+  await test('a model that never answers is stopped', () => withReplies('gemini', [...Array(20)].map((_, i) => saysGemini([callPart('find_trackers', { ...why, url: U }, 'n' + i)])), async (sent) => { let m = ''; await runAgent(T.create({ load: fakeLoad(() => 1) })).catch((e) => { m = e.message; }); has([m], 'without answering'); eq(sent.length, A.MAX_QUERIES); }));
+  await test('a stopped run can still be exported', () => withReplies('gemini', [saysGemini([callPart('find_trackers', { ...why, url: U }, 'a')])], async () => {
+    const c = new AbortController(); let run; await runAgent({ call: async () => { c.abort(); return { seen: 42 }; } }, { signal: c.signal }).catch((e) => { run = e.run; });
+    const log = A.toMarkdown(run); has([log], 'stopped before a final answer'); has([log], '"seen": 42');
+  }));
+  await test('the loop always ends: after the last tool call it must answer', () => withReplies('gemini', [...Array(A.MAX_CALLS)].map((_, i) => saysGemini([callPart('find_trackers', { ...why, url: U }, 'c' + i)])).concat(saysGemini([{ text: 'Out of steps.' }])), async (sent) => {
+    const r = await runAgent(T.create({ load: fakeLoad(() => 1) })); eq([sent.length, r.answer], [A.MAX_CALLS + 1, 'Out of steps.']); eq(sent.map((s) => s.body.toolConfig.functionCallingConfig.mode).slice(-2), ['AUTO', 'NONE']);
+  }));
+  await test('an empty reply is asked for once more, then reported', async () => {
+    await withReplies('gemini', [saysGemini([]), saysGemini([{ text: 'Here.' }])], async () => eq((await runAgent(T.create({ load: fakeLoad(() => 1) }))).answer, 'Here.'));
+    let m = ''; await withReplies('gemini', [saysGemini([]), saysGemini([])], () => runAgent(T.create({ load: fakeLoad(() => 1) })).catch((e) => { m = e.message; })); has([m], 'stopped without an answer');
+  });
+  await test('Stop ends the run before the next query', () => withReplies('gemini', [saysGemini([callPart('find_trackers', { ...why, url: U }, 'a')])], async (sent) => { const c = new AbortController(); let n = ''; await runAgent({ call: async () => { c.abort(); return {}; } }, { signal: c.signal }).catch((e) => { n = e.name; }); eq([n, sent.length], ['AbortError', 1]); }));
+  await test('the log shows every step and never the API key', () => withReplies('gemini', [saysGemini([callPart('find_trackers', { ...why, url: U }, 'a')]), saysGemini([{ text: 'Two trackers.' }])], async (sent) => {
+    const log = A.toMarkdown(await runAgent(T.create({ load: fakeLoad(() => 1) }))); ['## Query 2', '`find_trackers` ×1', 'Testing.', '"company": "Criteo"', '> Two trackers.'].forEach((x) => has([log], x));
+    eq([sent[0].headers['x-goog-api-key'], log.includes('SECRET-KEY'), JSON.stringify(sent[0].body).includes('SECRET-KEY')], ['SECRET-KEY', false, false]);
+  }));
+
   const failed = results.filter(([ok]) => !ok).length;
   document.getElementById('total').textContent = failed ? `${failed} of ${results.length} failed` : `All ${results.length} passed`;
   results.forEach(([ok, name]) => { const li = document.createElement('li'); li.textContent = (ok ? '✓ ' : '✗ ') + name; document.getElementById('out').append(li); });

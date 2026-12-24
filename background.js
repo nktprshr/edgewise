@@ -1,7 +1,7 @@
 // Edgewise background service worker.
 // Watches every network request per tab (server IP, status, cache, CDN headers)
 // and keeps the toolbar badge updated with the page's performance score.
-importScripts('lib/score.js', 'lib/cdn.js');
+importScripts('lib/score.js', 'lib/cdn.js', 'lib/pops.js', 'lib/analyze.js', 'lib/load.js');
 
 const MAX_REQUESTS_PER_TAB = 600;
 
@@ -33,7 +33,9 @@ chrome.storage.local.setAccessLevel?.({ accessLevel: 'TRUSTED_CONTEXTS' });
 
 // How quickly each recent site answered, so Diagnose can tell "this site is slow" from "everything is slow for you".
 // Kept for this browser session only. The model gets just the count and the median, never the names.
+const ownTabs = new Set(); // tabs opened by the agent or a watch, which say nothing about the user's own browsing
 async function rememberSpeed(tab, vitals) {
+  if (ownTabs.has(tab.id)) return;
   if (!vitals.ttfb || vitals.cached || tab.incognito) return;
   let host; try { host = new URL(tab.url).hostname; } catch (e) { return; }
   const { recent = {} } = await chrome.storage.session.get('recent');
@@ -118,3 +120,46 @@ chrome.runtime.onMessage.addListener((msg, sender, reply) => {
     return true; // keep the channel open for the async reply
   }
 });
+
+// ---- Agent support
+
+// If the agent's panel closes halfway through a run, close the background tabs it left behind.
+chrome.runtime.onConnect.addListener((port) => {
+  if (port.name !== 'agent') return;
+  const opened = new Set();
+  port.onMessage.addListener((m) => { opened.add(m.tabId); ownTabs.add(m.tabId); });
+  port.onDisconnect.addListener(() => opened.forEach((id) => {
+    chrome.tabs.remove(id).catch(() => {});
+    chrome.declarativeNetRequest.updateSessionRules({ removeRuleIds: [id] }).catch(() => {});
+  }));
+});
+
+// Watches: pages the agent was asked to keep checking. Saved in storage.local, so they survive a restart.
+const watchLoader = EdgewiseLoad.create({ getLog: (id) => ready.then(() => tabs[id] || null), onTab: (id) => ownTabs.add(id) });
+const getWatches = async () => (await chrome.storage.local.get('watches')).watches || {};
+
+async function checkWatch(id) {
+  const w = (await getWatches())[id];
+  if (!w) { chrome.alarms.clear('watch:' + id); return; }
+  let ms = null, error = null;
+  try {
+    ms = await watchLoader.withPage(w.url, null, async (go) => {
+      const first = (await go()).loadMs;
+      // One slow load can be bad luck, so a slow reading has to happen twice before it counts.
+      return first > w.limitMs ? Math.min(first, (await go()).loadMs) : first;
+    });
+  } catch (e) { error = e.message; }
+
+  const watches = await getWatches();
+  if (!watches[id]) return; // stopped while we were checking
+  const over = ms == null ? w.over : ms > w.limitMs;
+  const left = w.checksLeft - 1;
+  if (left > 0) watches[id] = { ...w, over, lastMs: ms == null ? w.lastMs : ms, lastAt: Date.now(), error, checksLeft: left, alerts: (w.alerts || 0) + (over && !w.over ? 1 : 0) };
+  else { delete watches[id]; chrome.alarms.clear('watch:' + id); }
+  await chrome.storage.local.set({ watches });
+  if (over && !w.over) {
+    chrome.notifications.create('watch:' + id + ':' + Date.now(), { type: 'basic', iconUrl: 'icons/icon128.png', priority: 2,
+      title: new URL(w.url).hostname + ' is slow', message: `It took ${(ms / 1000).toFixed(1)} s to load. Your limit is ${(w.limitMs / 1000).toFixed(1)} s.` });
+  }
+}
+chrome.alarms.onAlarm.addListener((a) => { if (a.name.startsWith('watch:')) checkWatch(a.name.slice(6)); });

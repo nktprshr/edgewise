@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Edgewise agent</title>
+  <link rel="stylesheet" href="../popup/popup.css">
+  <link rel="stylesheet" href="panel.css">
+</head>
+<body>
+  <main>
+    <header class="ag-top"><h1>Edgewise agent</h1><button id="agSettings" class="dx-link">Settings</button></header>
+    <p class="dx-note">Current page: <b id="agPage">–</b></p>
+    <label class="ag-label" for="agQuestion">What do you want to find out?</label>
+    <textarea id="agQuestion" rows="3"></textarea>
+    <div class="ag-examples" id="agExamples"></div>
+    <div class="ag-bar"><button id="agRun" class="dx-run">Run agent</button><button id="agExport" hidden>Export log</button></div>
+    <p class="dx-note" id="agHint"></p>
+    <ol id="agSteps" class="ag-steps"></ol>
+    <div id="agStatus" class="dx-status" role="status"></div>
+    <section id="agAnswer" class="ag-answer" hidden><h3>Answer</h3><p id="agText"></p></section>
+    <p class="dx-note" id="agStats"></p>
+    <section id="agWatches" hidden><h3>Pages being watched</h3><ul id="agWatchList" class="ag-watches"></ul></section>
+  </main>
+  <script src="../lib/score.js"></script>
+  <script src="../lib/cdn.js"></script>
+  <script src="../lib/pops.js"></script>
+  <script src="../lib/analyze.js"></script>
+  <script src="../lib/trackers.js"></script>
+  <script src="../lib/load.js"></script>
+  <script src="../ai/schema.js"></script>
+  <script src="../ai/providers.js"></script>
+  <script src="../ai/config.js"></script>
+  <script src="tools.js"></script>
+  <script src="agent.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>
